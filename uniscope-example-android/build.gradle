@@ -1,0 +1,5 @@
+// Top-level build file for the Uniscope Android example APK.
+// Native code is built by CMake (CMakeLists.txt) via externalNativeBuild.
+plugins {
+    id("com.android.application") version "8.5.2" apply false
+}

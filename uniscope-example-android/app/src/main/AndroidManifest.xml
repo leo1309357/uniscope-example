@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:label="Uniscope Example"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+
+        <!-- NativeActivity entry: android_main() lives in
+             app/src/main/cpp/main.cpp. android.app.lib_name must match the
+             CMake shared-library target name (libuniscope_example_android.so).
+             enableOnBackInvokedCallback=false keeps BACK on the legacy input
+             path, where Uniscope's Android PAL maps AKEYCODE_BACK to Esc so the
+             example can handle it and finish the activity itself. -->
+        <activity
+            android:name="android.app.NativeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|keyboardHidden|screenSize|density|keyboard"
+            android:enableOnBackInvokedCallback="false"
+            android:immersive="true">
+            <meta-data android:name="android.app.lib_name" android:value="uniscope_example_android" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

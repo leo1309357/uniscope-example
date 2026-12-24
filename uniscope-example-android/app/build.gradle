@@ -1,0 +1,100 @@
+plugins {
+    id("com.android.application")
+}
+
+// FFmpeg shared libraries are linked by the engine's optional video module.
+// Stage only the FFmpeg .so files; the NDK CMake build supplies the matching
+// libc++_shared.so, so including the FFmpeg copy as well would duplicate it.
+def stagedJniLibs = layout.buildDirectory.dir("generated/uniscopeJniLibs")
+
+// HomeMenu resources: the user-supplied background image, Uniscope's shader
+// tree and the bundled OFL fonts/licenses. Staging them keeps the source
+// copies in one place while still packaging everything under assets/.
+def exampleRootDir = rootProject.projectDir.parentFile
+def uniscopeRootDir = rootProject.projectDir.parentFile.parentFile
+def stagedAssets = layout.buildDirectory.dir("generated/uniscopeExampleAssets")
+
+android {
+    namespace = "com.uniscope.example"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.uniscope.example"
+        minSdk = 24 // GLES 3.0 + NativeActivity baseline
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+
+        ndk {
+            // 64-bit only: the bundled FFmpeg Android libraries cover these
+            // two ABIs. x86_64 also allows running in the Android emulator.
+            abiFilters "arm64-v8a", "x86_64"
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments += [
+                    "-DANDROID_STL=c++_shared",
+                    "-DUNISCOPE2D_BUILD_TESTS=OFF",
+                    "-DCDLG_BUILD_TOOLS=OFF",
+                    "-DPV_BUILD_TOOLS=OFF"
+                ]
+                cppFlags += ["-std=c++17"]
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            minifyEnabled = false
+            shrinkResources = false
+        }
+        getByName("debug") {
+            debuggable = true
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("../CMakeLists.txt")
+        }
+    }
+
+    sourceSets {
+        getByName("main") {
+            assets.setSrcDirs(["src/main/assets", stagedAssets])
+            jniLibs.setSrcDirs([stagedJniLibs])
+        }
+    }
+}
+
+tasks.register("syncUniscopeJniLibs", Sync) {
+    group = "uniscope"
+    description = "Stages FFmpeg shared libraries for the APK."
+    from("${rootProject.projectDir}/../../Uniscope/3rdParty/ffmpeg/android") {
+        include "*/libav*.so"
+        include "*/libsw*.so"
+    }
+    into(stagedJniLibs)
+}
+
+tasks.register("syncUniscopeExampleAssets", Sync) {
+    group = "uniscope"
+    description = "Stages the HomeMenu background, shaders, fonts and licenses for the APK."
+    from("${exampleRootDir}/background.jpg") {
+        into("data")
+    }
+    from("${uniscopeRootDir}/Uniscope/shaders") {
+        into("shaders")
+    }
+    from("${exampleRootDir}/shared/assets")
+    into(stagedAssets)
+}
+
+tasks.matching { it.name.startsWith("merge") && it.name.contains("JniLibFolders") }.configureEach {
+    dependsOn("syncUniscopeJniLibs")
+}
+
+tasks.matching { it.name.startsWith("merge") && it.name.contains("Assets") }.configureEach {
+    dependsOn("syncUniscopeExampleAssets")
+}

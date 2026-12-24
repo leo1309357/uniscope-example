@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "id": "kanata",
+  "name": "Kanata",
+  "type": "character",
+  "texelsPerMeter": 64,
+  "defaultState": "idle",
+  "states": {
+    "idle": {
+      "fps": 1,
+      "loop": true,
+      "scale": 0.62,
+      "pivot": [0.5, 0.95],
+      "directional": false,
+      "frames": [
+        "textures/model/character/kanata/idle/frame-001_edit.png"
+      ]
+    },
+    "walk": {
+      "fps": 12,
+      "loop": true,
+      "scale": 1.0,
+      "pivot": [0.5, 0.92],
+      "directional": true,
+      "frames": [
+        "textures/model/character/kanata/walk/frame-0001.png",
+        "textures/model/character/kanata/walk/frame-0002.png",
+        "textures/model/character/kanata/walk/frame-0003.png",
+        "textures/model/character/kanata/walk/frame-0004.png",
+        "textures/model/character/kanata/walk/frame-0005.png",
+        "textures/model/character/kanata/walk/frame-0006.png",
+        "textures/model/character/kanata/walk/frame-0007.png",
+        "textures/model/character/kanata/walk/frame-0008.png",
+        "textures/model/character/kanata/walk/frame-0009.png",
+        "textures/model/character/kanata/walk/frame-0010.png",
+        "textures/model/character/kanata/walk/frame-0011.png",
+        "textures/model/character/kanata/walk/frame-0012.png",
+        "textures/model/character/kanata/walk/frame-0013.png",
+        "textures/model/character/kanata/walk/frame-0014.png",
+        "textures/model/character/kanata/walk/frame-0015.png",
+        "textures/model/character/kanata/walk/frame-0016.png",
+        "textures/model/character/kanata/walk/frame-0017.png",
+        "textures/model/character/kanata/walk/frame-0018.png"
+      ]
+    },
+    "run": {
+      "fps": 15,
+      "loop": true,
+      "scale": 1.0,
+      "pivot": [0.5, 0.92],
+      "directional": true,
+      "frames": [
+        "textures/model/character/kanata/run/frame-0001.png",
+        "textures/model/character/kanata/run/frame-0002.png",
+        "textures/model/character/kanata/run/frame-0003.png",
+        "textures/model/character/kanata/run/frame-0004.png",
+        "textures/model/character/kanata/run/frame-0005.png",
+        "textures/model/character/kanata/run/frame-0006.png",
+        "textures/model/character/kanata/run/frame-0007.png",
+        "textures/model/character/kanata/run/frame-0008.png",
+        "textures/model/character/kanata/run/frame-0009.png"
+      ]
+    }
+  }
+}
